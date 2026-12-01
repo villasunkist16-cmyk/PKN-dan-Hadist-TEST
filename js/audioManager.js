@@ -254,8 +254,14 @@ stopSpeech(){
 
         window.speechSynthesis.cancel();
 
-        const utterance =
-            new SpeechSynthesisUtterance(text);
+        // Mengubah simbol matematika khusus untuk suara narator
+const spokenText = String(text)
+    .replace(/(\d)\s*-\s*(?=\d)/g, "$1 dikurangi ")
+    .replace(/(\d)\s*\+\s*(?=\d)/g, "$1 ditambah ")
+    .replace(/(\d)\s*=\s*(?=\d)/g, "$1 sama dengan ");
+
+const utterance =
+    new SpeechSynthesisUtterance(spokenText);
 
         utterance.lang = /[\u0600-\u06FF]/.test(text) ? "ar-SA" : lang;
         utterance.rate = 0.85;
