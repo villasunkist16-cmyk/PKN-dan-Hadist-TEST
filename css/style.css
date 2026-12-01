@@ -39,7 +39,7 @@ body{
     background:url("../aset/opening.jpg") center center no-repeat;
 
     background-size:cover;
-
+}
 
 
 
@@ -87,7 +87,6 @@ body{
 
     transform:scale(1.05);
 
-}
 }
 
 /* TOMBOL NEXT */
@@ -424,15 +423,14 @@ width:220px;
 }
 
 #question-video{
-
+    position:absolute;
+    top:0;
+    left:0;
     width:100%;
-
     height:100%;
-
     object-fit:contain;
-
     background:transparent;
-
+    pointer-events:none;
 }
 
 /* ===========================
